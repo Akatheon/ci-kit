@@ -21,7 +21,7 @@ Turbo signs one receipt per CI job: what ran, what was skipped, what failed, and
 ## One receipt
 
 ```bash
-node "${CLAUDE_PLUGIN_ROOT}/bin/turbo-ci.mjs" verify-receipt path/to/receipt.json --public-key <64 hex characters>
+node "${CLAUDE_PLUGIN_ROOT}/cli/turbo-ci.mjs" verify-receipt path/to/receipt.json --public-key <64 hex characters>
 ```
 
 It prints `valid` or `NOT valid` with the reason. A receipt from a GitHub run can be fetched with `gh run download <run id> -R OWNER/NAME -n <artifact name>`.

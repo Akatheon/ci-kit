@@ -5,12 +5,12 @@
   "license": "MIT",
   "type": "module",
   "bin": {
-    "ci-kit": "bin/turbo-ci.mjs",
-    "turbo-ci": "bin/turbo-ci.mjs",
-    "turbo-ci-mcp": "bin/turbo-ci-mcp.mjs"
+    "ci-kit": "cli/turbo-ci.mjs",
+    "turbo-ci": "cli/turbo-ci.mjs",
+    "turbo-ci-mcp": "cli/turbo-ci-mcp.mjs"
   },
   "files": [
-    "bin",
+    "cli",
     "src",
     "skills",
     "actions",

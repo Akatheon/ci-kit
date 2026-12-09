@@ -9,11 +9,26 @@
   "homepage": "https://turbo.akatheon.com",
   "repository": "https://github.com/Akatheon/ci-kit",
   "license": "MIT",
-  "keywords": ["ci", "github-actions", "pull-request-wait", "tests", "receipts", "agent-skills"],
+  "keywords": [
+    "ci",
+    "github-actions",
+    "pull-request-wait",
+    "tests",
+    "receipts",
+    "agent-skills"
+  ],
   "mcpServers": {
     "turbo-ci": {
       "command": "node",
-      "args": ["${CLAUDE_PLUGIN_ROOT}/bin/turbo-ci-mcp.mjs"]
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/cli/turbo-ci-mcp.mjs"
+      ]
     }
+  },
+  "icon": ".claude-plugin/icon.png",
+  "network": {
+    "hosts": [
+      "api.github.com"
+    ]
   }
 }

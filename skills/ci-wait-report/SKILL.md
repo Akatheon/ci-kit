@@ -25,7 +25,7 @@ It is read-only: it triggers no run, opens no pull request, and changes no file 
 1. Find the repository: the one the person names, else `git remote get-url origin`. Check access with `gh auth status` (or GH_TOKEN being set). Say how many requests the read will take (about one per run) if `gh api rate_limit` shows fewer than 400 left.
 2. Run, from this skill's plugin folder:
    ```bash
-   node "${CLAUDE_PLUGIN_ROOT}/bin/turbo-ci.mjs" wait-report OWNER/NAME
+   node "${CLAUDE_PLUGIN_ROOT}/cli/turbo-ci.mjs" wait-report OWNER/NAME
    ```
    Options: `--days 30`, `--runs 300`, `--out report.html`, `--json` (the figures only), and `--test-steps "<regex>"` when the repository's test steps have names the default pattern misses.
 3. Read the summary it prints. Check the "Steps counted as tests" line: if it lists a step that is not a test, or the share is 0% while the repository clearly runs tests, re-run with `--test-steps` matching the real step names (read them from the workflow files), and say you did.
