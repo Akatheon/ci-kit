@@ -11,7 +11,7 @@ Read-only tools that show where your pull requests' CI wait goes, measured from 
 | **PR wait index** | How do public projects compare? | `turbo-ci index --list projects.txt` |
 | **MCP server** | The same answers for any coding agent | `turbo-ci-mcp` |
 
-Nothing here triggers a run, opens a pull request or changes your repository. Reports are files on your machine until you share them. No figure is a forecast: every number is measured from GitHub's own run records and links to the runs it came from.
+The measuring tools are read-only: they trigger no run, open no pull request and change nothing in your repository, and their reports are files on your machine until you share them. The two setup skills (`every-test-ran`, `turbo-shadow-setup`) edit a workflow only after showing you the change and asking. No figure is a forecast: every number is measured from GitHub's own run records and links to the runs it came from.
 
 ## CI wait report
 
