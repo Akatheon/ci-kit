@@ -87,7 +87,7 @@ Turbo writes one signed receipt per CI job. To hold a merge until every receipt 
           public-key: ${{ vars.AKATHEON_RECEIPT_PUBLIC_KEY }}
 ```
 
-Upload each test job's receipt as an artifact named `receipt-<job>`. The check fails when a receipt does not verify against your key, or when the run uploaded none.
+Upload each test job's receipt as an artifact named `receipt-<job>`. The check fails when a receipt does not verify against your key, when the run uploaded none, or when a receipt outside shadow mode records a failure its selection missed (in shadow mode every test ran, so that is a warning).
 
 Offline:
 
@@ -96,6 +96,14 @@ turbo-ci verify-receipt receipt.json --public-key <64 hex characters>
 ```
 
 Always check against your own key, never the key inside the receipt.
+
+## CI bill
+
+```bash
+turbo-ci bill your-org/your-repo --days 30 --pdf
+```
+
+One printable page: runner minutes by event, workflow and runner, dollars at GitHub's list price for private repositories, the share of job time in test steps, re-run minutes, and the hours pull requests spent waiting (in dollars only if you pass `--rate`, your hourly cost). A team that would rather not use a personal token can install a GitHub App with read-only Actions access ([app/manifest.json](app/manifest.json)) and pass `--app-id` and `--app-key <private key file>`.
 
 ## Claude Code plugin
 
