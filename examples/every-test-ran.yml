@@ -1,0 +1,63 @@
+# Every test ran? A census of the tests each run ran, compared by name with the latest run on main.
+# Copy to .github/workflows/ and keep your own setup steps. Read-only: it reports, and fails only with fail-on: missing.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[test]"
+      - run: python -m pytest --junitxml=reports/junit.xml
+      - if: always()
+        uses: Akatheon/ci-kit/actions/test-census@<commit SHA> # v0.1.0
+        with:
+          reports: reports/*.xml
+          name: pytest-${{ matrix.python }}
+
+  vitest:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: npx vitest run --reporter=default --reporter=junit --outputFile.junit=reports/junit.xml
+      - if: always()
+        uses: Akatheon/ci-kit/actions/test-census@<commit SHA> # v0.1.0
+        with:
+          reports: reports/*.xml
+          name: vitest
+
+  jest:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: npx jest --ci --reporters=default --reporters=jest-junit
+        env:
+          JEST_JUNIT_OUTPUT_DIR: reports
+      - if: always()
+        uses: Akatheon/ci-kit/actions/test-census@<commit SHA> # v0.1.0
+        with:
+          reports: reports/*.xml
+          name: jest

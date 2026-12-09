@@ -1,0 +1,7 @@
+node_modules/
+/ci-wait-report/
+/ci-bill/
+*.pdf
+.DS_Store
+# The sealed-term digests stay on the machines that run the guard; they are never published.
+scripts/sealed.json

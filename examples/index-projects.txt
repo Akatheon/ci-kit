@@ -1,0 +1,5 @@
+# Public projects for the pull-request wait index: owner/name, then the test runner.
+fastapi/fastapi pytest
+pydantic/pydantic pytest
+vuejs/core vitest
+vitest-dev/vitest vitest

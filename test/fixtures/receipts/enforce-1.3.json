@@ -1,0 +1,39 @@
+{
+  "base": "034ed008fe61f40c9c16979ae0fc96f09d525bd6",
+  "command": [
+    ".venv/bin/python",
+    "-m",
+    "pytest",
+    "-p",
+    "no:cacheprovider",
+    "tests"
+  ],
+  "exit": 1,
+  "failed": [
+    "tests/test_tutorial/test_settings/test_app03.py::test_endpoint[app03]",
+    "tests/test_tutorial/test_settings/test_app03.py::test_endpoint[app03_non_an]",
+    "tests/test_tutorial/test_settings/test_app03.py::test_settings[app03]",
+    "tests/test_tutorial/test_settings/test_app03.py::test_settings[app03_non_an]"
+  ],
+  "files": [
+    {
+      "path": ".env",
+      "rule": "data file"
+    }
+  ],
+  "head": "WORKTREE",
+  "known_tests": 5221,
+  "missed_failures": [],
+  "mode": "run",
+  "run_wall_s": 2.386016368865967,
+  "runner": "pytest",
+  "select_wall_s": 0.31167054176330566,
+  "selected": 4,
+  "signature": {
+    "alg": "ed25519",
+    "public_key": "5ed517120c2b6f45316c1549d0c7eac4570bb6a470fdb23f7ce7932f29de37b9",
+    "sig": "261b581bddbce453bb1229406c44a30a5902b03f3ffc0574af69685f5855436925589363b8925bd1e9931f5b3b679ae0a39ed22e157c7a731ded76775d182203",
+    "signed": "canonical-json-v1"
+  },
+  "skipped_pct": 99.92338632445892
+}

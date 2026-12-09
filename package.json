@@ -1,0 +1,43 @@
+{
+  "name": "@akatheon/ci-kit",
+  "version": "0.1.0",
+  "description": "Measure where pull-request wait goes, check that every test ran, and verify Turbo receipts offline. Read-only tools for GitHub Actions, with no dependencies.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "ci-kit": "bin/turbo-ci.mjs",
+    "turbo-ci": "bin/turbo-ci.mjs",
+    "turbo-ci-mcp": "bin/turbo-ci-mcp.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "skills",
+    "actions",
+    ".claude-plugin",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "guard": "node scripts/guard.mjs",
+    "check": "node --test test/*.test.mjs && node scripts/guard.mjs"
+  },
+  "homepage": "https://turbo.akatheon.com",
+  "keywords": [
+    "ci",
+    "github-actions",
+    "pull-request",
+    "tests",
+    "mcp",
+    "claude-code"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Akatheon/ci-kit.git"
+  },
+  "author": "Akatheon"
+}

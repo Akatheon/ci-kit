@@ -1,0 +1,60 @@
+name: "Every test ran?"
+description: "Checks by name that every test that ran on your base branch still ran: none vanished, none newly skipped. Read-only."
+author: "Akatheon"
+branding:
+  icon: "check-square"
+  color: "blue"
+
+inputs:
+  reports:
+    description: "Your test run's JUnit XML reports: paths or globs, one per line (pytest --junitxml, the Vitest or Jest junit reporter)."
+    required: true
+  name:
+    description: "A name for this job's census, unique per matrix leg (for example tests-py3.12). Default: the job's id."
+    required: false
+    default: ""
+  fail-on:
+    description: "none (default: report only) or missing (fail when a test that ran on the base did not run here and nothing accounts for it)."
+    required: false
+    default: "none"
+  turbo-receipt:
+    description: "With Akatheon Turbo: the receipt path its step outputs (steps.<id>.outputs.receipt). Tests it skipped are then matched against the signed receipt."
+    required: false
+    default: ""
+  public-key:
+    description: "With turbo-receipt: your receipt public key (the same value as Turbo's public-key input). A receipt signed with any other key is not used."
+    required: false
+    default: ""
+  github-token:
+    description: "Reads the base branch's census artifact. Needs actions: read."
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  verdict:
+    description: "every test ran, accounted for, tests missing, or first census"
+    value: ${{ steps.check.outputs.verdict }}
+  missing:
+    description: "How many tests that ran on the base did not run here, unaccounted for."
+    value: ${{ steps.check.outputs.missing }}
+
+runs:
+  using: "composite"
+  steps:
+    - id: check
+      shell: bash
+      env:
+        CENSUS_REPORTS: ${{ inputs.reports }}
+        CENSUS_NAME: ${{ inputs.name }}
+        CENSUS_FAIL_ON: ${{ inputs.fail-on }}
+        CENSUS_TURBO_RECEIPT: ${{ inputs.turbo-receipt }}
+        CENSUS_PUBLIC_KEY: ${{ inputs.public-key }}
+        CENSUS_TOKEN: ${{ inputs.github-token }}
+      run: node "$GITHUB_ACTION_PATH/../../src/census/action.mjs"
+    - if: always() && steps.check.outputs.artifact != ''
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: ${{ steps.check.outputs.artifact }}
+        path: ${{ runner.temp }}/akatheon-test-census/census.json
+        retention-days: 30
+        if-no-files-found: ignore

@@ -1,0 +1,48 @@
+name: "Turbo receipts checked"
+description: "Before a merge, checks every Akatheon Turbo receipt this run uploaded against your repository's public key, offline."
+author: "Akatheon"
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  public-key:
+    description: "Your receipt public key (64 hex characters), the same value as Turbo's public-key input. Not a secret."
+    required: true
+  pattern:
+    description: "The artifact names that hold receipts (a glob)."
+    required: false
+    default: "receipt-*"
+  if-none:
+    description: "fail (default) or pass, when this run uploaded no receipt."
+    required: false
+    default: "fail"
+  github-token:
+    description: "Reads this run's artifacts."
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  checked:
+    description: "How many receipts were checked."
+    value: ${{ steps.check.outputs.checked }}
+  invalid:
+    description: "How many did not check out."
+    value: ${{ steps.check.outputs.invalid }}
+
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      continue-on-error: true
+      with:
+        pattern: ${{ inputs.pattern }}
+        path: ${{ runner.temp }}/akatheon-receipts
+        github-token: ${{ inputs.github-token }}
+    - id: check
+      shell: bash
+      env:
+        RECEIPTS_PUBLIC_KEY: ${{ inputs.public-key }}
+        RECEIPTS_IF_NONE: ${{ inputs.if-none }}
+        RECEIPTS_DIR: ${{ runner.temp }}/akatheon-receipts
+      run: node "$GITHUB_ACTION_PATH/../../src/receipts/action.mjs"
