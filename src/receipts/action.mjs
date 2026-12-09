@@ -43,12 +43,21 @@ export function checkAll(dir, publicKey) {
   });
 }
 
+/**
+ * Valid receipts that record a missed failure. Outside shadow mode the selection was what ran, so the merge waits;
+ * in shadow mode every test ran and the failure was already caught, so it is a warning.
+ */
+export function missedFailures(results) {
+  const missed = results.filter((r) => r.valid && r.missed > 0);
+  return { blocking: missed.filter((r) => r.mode !== "shadow"), shadowOnly: missed.filter((r) => r.mode === "shadow") };
+}
+
 export function renderSummary(results) {
   const n = (x) => (x === null || x === undefined ? "" : Number(x).toLocaleString("en-US"));
   const bad = results.filter((r) => !r.valid);
   const lines = ["### Turbo receipts checked", ""];
   if (results.length === 0) lines.push("**No receipt found** in this run's artifacts.");
-  else if (bad.length === 0) lines.push(`**All ${results.length} ${results.length === 1 ? "receipt is" : "receipts are"} signed with your key and unchanged.**`);
+  else if (bad.length === 0) lines.push(`**All ${results.length} ${results.length === 1 ? "receipt is" : "receipts are"} signed with your key and unchanged.**${missedFailures(results).blocking.length ? " One or more records a missed failure." : ""}`);
   else lines.push(`**${bad.length} of ${results.length} receipts do not check out.**`);
   lines.push("");
   if (results.length) {
@@ -71,9 +80,12 @@ export function main() {
   }
   const none = results.length === 0 && input("IF_NONE", "fail") === "fail";
   const invalid = results.some((r) => !r.valid);
+  const { blocking, shadowOnly } = missedFailures(results);
   if (none) process.stdout.write("::error title=Turbo receipts::No receipt found in this run's artifacts.\n");
   if (invalid) process.stdout.write("::error title=Turbo receipts::A receipt does not check out against your public key.\n");
-  if (none || invalid) process.exitCode = 1;
+  if (blocking.length) process.stdout.write(`::error title=Turbo receipts::A signed receipt records a failure the run's selection missed (${blocking.map((r) => r.file).join(", ")}).\n`);
+  if (shadowOnly.length) process.stdout.write(`::warning title=Turbo receipts::In shadow mode every test ran, and a receipt records a failure the selection would have missed (${shadowOnly.map((r) => r.file).join(", ")}).\n`);
+  if (none || invalid || blocking.length) process.exitCode = 1;
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) main();

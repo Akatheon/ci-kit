@@ -9,7 +9,7 @@ import { sum } from "../core/stats.mjs";
  * (private repositories), the share of minutes in test steps, re-run minutes, and the hours pull requests waited.
  * Engineer cost appears only when the reader gives an hourly rate. Nothing is projected.
  */
-export function billSummary({ repo, runs, since, until, rate = null, testSteps }) {
+export function billSummary({ repo, runs, since, until, rate = null, testSteps, capped = false }) {
   const isTest = testStepClassifier(testSteps);
   const jobs = new Map();
   for (const run of runs) for (const job of run.jobs ?? []) jobs.set(job.id, { job, run });
@@ -49,7 +49,7 @@ export function billSummary({ repo, runs, since, until, rate = null, testSteps }
 
   return {
     repo: { name: repo.full_name, private: Boolean(repo.private), url: repo.html_url },
-    window: { since, until, days: Math.round(days), runs: runs.length },
+    window: { since, until, days: Math.round(days), runs: runs.length, capped },
     billed,
     dollars: repo.private ? money : null,
     unpriced,
@@ -88,7 +88,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:4px 6px;b
 @media print{main{padding:0}a{color:inherit}}
 </style></head><body><main>
 <h1>CI bill: ${e(b.repo.name)}</h1>
-<p class="meta">${day(b.window.since)} to ${day(b.window.until)} (${b.window.days} days), ${integer(b.window.runs)} workflow runs. Measured from GitHub's own run records; read-only.</p>
+<p class="meta">${day(b.window.since)} to ${day(b.window.until)} (${b.window.days} ${b.window.days === 1 ? "day" : "days"}), ${integer(b.window.runs)} workflow runs${b.window.capped ? `: the newest ${integer(b.window.runs)}, the most this bill was asked to read, so it covers only these days. Run it with a larger --runs for the whole window` : ""}. Measured from GitHub's own run records; read-only.</p>
 <section class="kpis">
  <div class="kpi"><b>${money}</b><span>${b.repo.private ? "at GitHub list price" : "public repository: GitHub does not bill standard runners here"}</span></div>
  <div class="kpi"><b>${integer(b.billed)}</b><span>billed runner minutes</span></div>

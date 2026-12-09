@@ -51,7 +51,10 @@ runs:
         CENSUS_PUBLIC_KEY: ${{ inputs.public-key }}
         CENSUS_TOKEN: ${{ inputs.github-token }}
       run: node "$GITHUB_ACTION_PATH/../../src/census/action.mjs"
+    # Saving the census never fails your job: in a matrix whose legs share a name, the second upload is refused and
+    # only warns. Give each leg its own `name` so each compares with its own base.
     - if: always() && steps.check.outputs.artifact != ''
+      continue-on-error: true
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
         name: ${{ steps.check.outputs.artifact }}

@@ -44,3 +44,16 @@ test("mcp: lists its tools and never predicts a saving", async () => {
   const unknown = await handle({ jsonrpc: "2.0", id: 5, method: "tools/call", params: { name: "nope" } });
   assert.equal(unknown.error.code, -32602);
 });
+
+test("verify-receipts: a missed failure blocks outside shadow mode and warns in shadow mode", async () => {
+  const { missedFailures } = await import("../src/receipts/action.mjs");
+  const results = [
+    { file: "a", valid: true, mode: "run", missed: 1 },
+    { file: "b", valid: true, mode: "shadow", missed: 2 },
+    { file: "c", valid: true, mode: "run", missed: 0 },
+    { file: "d", valid: false, mode: "run", missed: 3 },
+  ];
+  const { blocking, shadowOnly } = missedFailures(results);
+  assert.deepEqual(blocking.map((r) => r.file), ["a"]);
+  assert.deepEqual(shadowOnly.map((r) => r.file), ["b"]);
+});

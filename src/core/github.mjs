@@ -52,10 +52,19 @@ export function createClient({ token = null, baseUrl = "https://api.github.com",
     }
     const headers = { accept: "application/vnd.github+json", "x-github-api-version": "2022-11-28", "user-agent": userAgent };
     if (token) headers.authorization = `Bearer ${token}`;
-    const res = await fetchImpl(url, { headers, redirect: "follow" });
+    const apiOrigin = new URL(baseUrl).origin;
+    let res = await fetchImpl(url, { headers, redirect: "manual" });
     requests += 1;
     remaining = toNumber(res.headers.get("x-ratelimit-remaining"));
     resetAt = toNumber(res.headers.get("x-ratelimit-reset"));
+    // Redirects are followed by hand so the token never leaves GitHub's API: an artifact's zip redirects to a signed
+    // storage address, which gets no Authorization header (and needs none).
+    let current = url;
+    for (let hop = 0; hop < 5 && res.status >= 300 && res.status < 400 && res.headers.get("location"); hop += 1) {
+      current = new URL(res.headers.get("location"), current);
+      const sameApi = current.origin === apiOrigin;
+      res = await fetchImpl(current, { headers: sameApi ? headers : { "user-agent": userAgent }, redirect: "manual" });
+    }
     if (!res.ok) {
       let message = `GitHub answered ${res.status} for ${url.pathname}`;
       if ((res.status === 403 || res.status === 429) && remaining === 0) {

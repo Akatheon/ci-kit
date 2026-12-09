@@ -14,16 +14,17 @@ Shadow mode runs the whole suite as today. Each job's summary shows which tests 
 
 ## Rules
 
-1. **Add one new file; edit nothing else.** `.github/workflows/akatheon-turbo.yml`. Never change the existing test workflow, its required checks, or branch protection. Show the file and ask before writing it.
+1. **One new file by default; nothing else changes without a yes.** `.github/workflows/akatheon-turbo.yml`. Never change required checks or branch protection. Show the file, or the diff, and ask before writing it.
 2. **Every test keeps running.** Shadow mode only. Never write `mode: enforce`; that is the team's decision after the audit.
 3. **No predictions.** Never tell the person how much time Turbo will save or how many tests it will skip. The shadow run measures it.
-4. **Secrets stay secrets.** Never print, ask for or write a key's value. Private repositories read the key from the secret `AKATHEON_CI_TOKEN`; public repositories need no key.
+4. **Say what it costs before writing.** A separate workflow runs the suite a second time on every pull request for the week: on a private repository that doubles the test job's billed minutes. The other route is to replace the existing test step with the Turbo step in shadow mode (it runs the same command, every test, so the job passes and fails as before); that is an edit to the existing workflow, so offer it, show the diff, and let the person choose.
+5. **Secrets stay secrets.** Never print, ask for or write a key's value. Private repositories read the key from the secret `AKATHEON_CI_TOKEN`; public repositories need no key.
 
 ## Steps
 
 1. Read the existing pull-request test workflow: the runner, the install steps, the language version and the exact test command. Confirm the stack is pytest, Vitest or Jest on GitHub Actions; otherwise stop and point to https://turbo.akatheon.com/start for the guided setup.
 2. Check visibility: `gh repo view --json visibility -q .visibility`.
-3. Write `.github/workflows/akatheon-turbo.yml` from the template below, with the repository's own checkout, setup and install steps copied as they are, and its own test command as `command`:
+3. Ask which route the person wants (rule 4), then for the separate workflow write `.github/workflows/akatheon-turbo.yml` from the template below, with the repository's own checkout, setup and install steps copied as they are, and its own test command as `command`:
    ```yaml
    # Akatheon Turbo: shadow mode on every pull request. Every test runs.
    name: akatheon-turbo
@@ -59,6 +60,7 @@ Shadow mode runs the whole suite as today. Each job's summary shows which tests 
    - Public repository: delete both `license-key` lines.
    - Private repository: the person gets a trial key at https://turbo.akatheon.com/start and stores it as the secret `AKATHEON_CI_TOKEN` themselves (`gh secret set AKATHEON_CI_TOKEN`).
    - Vitest: the command is the project's own (`npx vitest run`); Turbo records through `@vitest/coverage-v8`, so mention that installing it once (matching the Vitest version) avoids a download from npm.
+   - For the one-step route, replace only the existing test step (`run: <test command>`) with the `tests` job's Turbo step, `mode: shadow` and the same command; the certificates job is still the separate file's first job.
    - To pin the release by commit instead of `@v1`, use the 40-character SHA from the release notes at https://github.com/akatheon/turbo/releases, with the version in a comment.
 4. After the person merges it: run the workflow once by hand (`gh workflow run akatheon-turbo.yml`) so the default branch has certificates, then open a pull request. Its `tests` job summary shows the shadow result.
 5. Optional, recommended: add the `every-test-ran` check to the same job, so the summary also confirms by name that no test vanished.

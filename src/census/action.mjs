@@ -108,6 +108,7 @@ export async function main() {
   const diff = diffCensus(base?.census ?? null, census, turbo);
   writeFileSync(join(outDir, "diff.json"), JSON.stringify(diff));
   let summary = renderDiffMarkdown(diff, { title: `Every test ran? (${name})` });
+  if (!input("NAME")) summary += `\n\nThis census is named after the job (\`${name}\`). In a matrix, give each leg its own \`name\` input so each compares with its own base.`;
   if (base?.runUrl) summary += `\n\nCompared with the census of [the latest ${branch} run](${base.runUrl}). Read-only; made with the Akatheon Turbo CI kit.\n`;
   if (env.GITHUB_STEP_SUMMARY) appendFileSync(env.GITHUB_STEP_SUMMARY, summary + "\n");
   process.stdout.write(summary + "\n");
