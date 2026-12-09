@@ -1,0 +1,10 @@
+{
+  "name": "Akatheon CI bill",
+  "url": "https://turbo.akatheon.com",
+  "description": "Reads GitHub Actions run records, read-only, to measure pull-request wait and runner minutes for the CI bill. It cannot read code, change a repository or trigger a run.",
+  "public": false,
+  "hook_attributes": { "url": "https://turbo.akatheon.com/api/github-app/events", "active": false },
+  "redirect_url": "https://turbo.akatheon.com/start",
+  "default_permissions": { "actions": "read", "metadata": "read" },
+  "default_events": []
+}

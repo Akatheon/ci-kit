@@ -25,7 +25,7 @@ for (const [digest, length, group] of sealed) {
 
 /** Where a sealed group may appear: code that computes digests needs the hash function's name, and prints nothing. */
 const ALLOWED = {
-  "hash-name": ["src/receipts/verify.mjs", "src/census/census.mjs"],
+  "hash-name": ["src/receipts/verify.mjs", "src/census/census.mjs", "src/core/app-auth.mjs", "test/app-auth.test.mjs"],
 };
 const SCHEME_FILES = new Set(["src/receipts/verify.mjs"]);
 const SCHEME = /\b(ed25519)\b/gi;

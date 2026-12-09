@@ -1,8 +1,9 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
+import { installationToken } from "../core/app-auth.mjs";
 import { createClient, parseRepo, resolveToken } from "../core/github.mjs";
 import { readRuns } from "../core/runs.mjs";
 import { billSummary, renderBillHtml } from "./bill.mjs";
@@ -34,11 +35,17 @@ export async function runBill(args) {
       out: { type: "string" },
       pdf: { type: "boolean", default: false },
       "test-steps": { type: "string" },
+      "app-id": { type: "string" },
+      "app-key": { type: "string" },
     },
   });
   const fullName = parseRepo(positionals[0]);
   if (!fullName) throw new Error("Give a repository: turbo-ci bill owner/repo");
-  const client = createClient({ token: await resolveToken() });
+  // With a GitHub App (--app-id and --app-key, the path of its private key), the bill reads as the app's installation.
+  const appId = values["app-id"] ?? process.env.AKATHEON_APP_ID;
+  const appKey = values["app-key"] ?? process.env.AKATHEON_APP_KEY_FILE;
+  const token = appId && appKey ? await installationToken({ appId, privateKeyPem: readFileSync(appKey, "utf8"), repository: fullName }) : await resolveToken();
+  const client = createClient({ token });
   const progress = process.stderr.isTTY ? (d, t) => process.stderr.write(`\rReading: ${d}/${t} runs`) : undefined;
   const data = await readRuns(client, fullName, { days: Number(values.days), maxRuns: Number(values.runs), onProgress: progress });
   if (process.stderr.isTTY) process.stderr.write("\n");
