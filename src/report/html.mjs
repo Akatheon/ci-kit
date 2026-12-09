@@ -101,6 +101,7 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}
 th{text-align:left;color:var(--mute);font-weight:500;font-size:12.5px;padding:5px 6px;border-bottom:1px solid var(--line)}
 td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 table.pushes td:first-child{white-space:nowrap}
+.scroll{overflow-x:auto}
 td{overflow-wrap:anywhere}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 small{color:var(--mute)}
@@ -168,7 +169,7 @@ code{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
 
 <section class="appendix" id="pushes">
  <h2>Every push measured</h2>
- <table class="pushes"><thead><tr><th>Day</th><th>Commit</th><th class="n">Wait</th><th class="n">Test steps</th><th>Slowest path</th><th>Result</th></tr></thead><tbody>${pushes}</tbody></table>
+ <div class="scroll"><table class="pushes"><thead><tr><th>Day</th><th>Commit</th><th class="n">Wait</th><th class="n">Test steps</th><th>Slowest path</th><th>Result</th></tr></thead><tbody>${pushes}</tbody></table></div>
 </section>
 </main>
 </body>

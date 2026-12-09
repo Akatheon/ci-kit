@@ -22,7 +22,7 @@ export const DEFINITIONS = {
 export const DEFAULT_TEST_STEP =
   /\b(tests?|testing|pytest|py\.test|vitest|jest|mocha|unittest|specs?|e2e|tox|nox|playwright|cypress|rspec|phpunit|ctest|nextest|junit)\b/i;
 export const NOT_A_TEST_STEP =
-  /^(post\b|set ?up\b|install|uninstall|fetch|get\b|download test|upload|download|publish|cache|restore|save|checkout|login|archive|store|collect|report|annotate|summar)/i;
+  /^(post\b|set ?up\b|install|uninstall|fetch|find\b|get\b|download test|upload|download|publish|cache|restore|save|checkout|login|archive|store|collect|report|annotate|summar)/i;
 
 /** A classifier for step names: the default pattern, or a team's own (`--test-steps`), which replaces it whole. */
 export function testStepClassifier(custom) {
