@@ -38,7 +38,7 @@ To make a pull request wait until every Turbo job's receipt checks out, add a jo
     permissions:
       actions: read
     steps:
-      - uses: Akatheon/ci-kit/actions/verify-receipts@<commit SHA> # v0.1.0
+      - uses: Akatheon/ci-kit/actions/verify-receipts@6bfc8469c3616da7236340cdc76c7918a8473c15 # v0.1.0
         with:
           public-key: ${{ vars.AKATHEON_RECEIPT_PUBLIC_KEY }}
 ```

@@ -15,7 +15,7 @@ The check reads the job's JUnit reports, saves the list of tests that ran (a cen
 ## Rules
 
 1. **Show the diff and ask before changing any workflow file.** Change only the test job you are asked about. Never widen `permissions` beyond adding `actions: read`, and never add `pull_request_target`.
-2. **Pin the action by its full commit SHA** from the kit's release notes, with the version in a comment.
+2. **Pin the action by its full commit SHA**, as shown below, or the newer one from the kit's release notes (https://github.com/Akatheon/ci-kit/releases), with the version in a comment.
 3. **Never make a test run less to make the check pass.**
 
 ## Steps
@@ -28,7 +28,7 @@ The check reads the job's JUnit reports, saves the list of tests that ran (a cen
 3. After the test step, add:
    ```yaml
          - if: always()
-           uses: Akatheon/ci-kit/actions/test-census@<commit SHA> # v0.1.0
+           uses: Akatheon/ci-kit/actions/test-census@6bfc8469c3616da7236340cdc76c7918a8473c15 # v0.1.0
            with:
              reports: reports/*.xml
              # name: tests-${{ matrix.python }}   # one name per matrix leg

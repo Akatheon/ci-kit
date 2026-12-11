@@ -48,7 +48,7 @@ jobs:
       # ... your setup ...
       - run: python -m pytest --junitxml=reports/junit.xml
       - if: always()
-        uses: Akatheon/ci-kit/actions/test-census@<commit SHA> # v0.1.0
+        uses: Akatheon/ci-kit/actions/test-census@6bfc8469c3616da7236340cdc76c7918a8473c15 # v0.1.0
         with:
           reports: reports/*.xml
 ```
@@ -82,7 +82,7 @@ Turbo writes one signed receipt per CI job. To hold a merge until every receipt 
     permissions:
       actions: read
     steps:
-      - uses: Akatheon/ci-kit/actions/verify-receipts@<commit SHA> # v0.1.0
+      - uses: Akatheon/ci-kit/actions/verify-receipts@6bfc8469c3616da7236340cdc76c7918a8473c15 # v0.1.0
         with:
           public-key: ${{ vars.AKATHEON_RECEIPT_PUBLIC_KEY }}
 ```

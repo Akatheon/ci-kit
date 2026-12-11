@@ -25,7 +25,7 @@ jobs:
       - run: pip install -e ".[test]"
       - run: python -m pytest --junitxml=reports/junit.xml
       - if: always()
-        uses: Akatheon/ci-kit/actions/test-census@<commit SHA> # v0.1.0
+        uses: Akatheon/ci-kit/actions/test-census@6bfc8469c3616da7236340cdc76c7918a8473c15 # v0.1.0
         with:
           reports: reports/*.xml
           name: pytest-${{ matrix.python }}
@@ -40,7 +40,7 @@ jobs:
       - run: npm ci
       - run: npx vitest run --reporter=default --reporter=junit --outputFile.junit=reports/junit.xml
       - if: always()
-        uses: Akatheon/ci-kit/actions/test-census@<commit SHA> # v0.1.0
+        uses: Akatheon/ci-kit/actions/test-census@6bfc8469c3616da7236340cdc76c7918a8473c15 # v0.1.0
         with:
           reports: reports/*.xml
           name: vitest
@@ -57,7 +57,7 @@ jobs:
         env:
           JEST_JUNIT_OUTPUT_DIR: reports
       - if: always()
-        uses: Akatheon/ci-kit/actions/test-census@<commit SHA> # v0.1.0
+        uses: Akatheon/ci-kit/actions/test-census@6bfc8469c3616da7236340cdc76c7918a8473c15 # v0.1.0
         with:
           reports: reports/*.xml
           name: jest
