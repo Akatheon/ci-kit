@@ -4,7 +4,7 @@ Read-only tools that show where your pull requests' CI wait goes, measured from 
 
 | Tool | What it answers | How you run it |
 |---|---|---|
-| **CI wait report** | How long do pull requests wait for checks, and how much of that is test steps? | `npx @akatheon/ci-kit wait-report owner/repo`, or `/turbo-ci:ci-wait-report` in Claude Code |
+| **CI wait report** | How long do pull requests wait for checks, and how much of that is test steps? | `npx github:Akatheon/ci-kit wait-report owner/repo`, or `/turbo-ci:ci-wait-report` in Claude Code |
 | **Every test ran?** | Did any test that ran on `main` silently stop running on this pull request? | A GitHub Action after your test step |
 | **Turbo receipts checked** | Is each Akatheon Turbo receipt in this run signed with our key and unchanged? | A GitHub Action, or `turbo-ci verify-receipt` offline |
 | **CI bill** | What did CI cost this month, by event, workflow and runner? | `turbo-ci bill owner/repo --pdf` |
@@ -16,7 +16,7 @@ The measuring tools are read-only: they trigger no run, open no pull request and
 ## CI wait report
 
 ```bash
-npx @akatheon/ci-kit wait-report fastapi/fastapi
+npx github:Akatheon/ci-kit wait-report fastapi/fastapi
 ```
 
 It reads the newest 300 pull-request runs of the last 30 days (about one GitHub request per run, with your `gh` login or `GH_TOKEN`) and writes a one-page HTML report:
@@ -117,7 +117,7 @@ Skills: `ci-wait-report`, `every-test-ran`, `verify-receipts`, and `turbo-shadow
 ## MCP server
 
 ```json
-{ "mcpServers": { "turbo-ci": { "command": "npx", "args": ["-y", "-p", "@akatheon/ci-kit", "turbo-ci-mcp"] } } }
+{ "mcpServers": { "turbo-ci": { "command": "npx", "args": ["-y", "-p", "github:Akatheon/ci-kit", "turbo-ci-mcp"] } } }
 ```
 
 Tools: `ci_wait_report`, `test_census_diff`, `verify_turbo_receipt`, and `turbo_savings`, which does not predict a saving: it returns the measured share of wait in test steps and how a 7-day shadow run measures the rest.
@@ -134,7 +134,7 @@ Every definition lives in one place, [src/core/metrics.mjs](src/core/metrics.mjs
 
 ## Requirements and privacy
 
-Node.js 20 or later, no dependencies. The GitHub token is read from `GH_TOKEN`, `GITHUB_TOKEN` or `gh auth token`, kept in memory and never printed or written. The tools talk only to the GitHub API.
+Node.js 20 or later, no dependencies. Run any command with `npx github:Akatheon/ci-kit <command>`, or install once with `npm install -g github:Akatheon/ci-kit` to get `turbo-ci` and `turbo-ci-mcp`. The GitHub token is read from `GH_TOKEN`, `GITHUB_TOKEN` or `gh auth token`, kept in memory and never printed or written. The tools talk only to the GitHub API.
 
 ## Licence
 
